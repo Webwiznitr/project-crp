@@ -38,9 +38,6 @@ export const metadata: Metadata = {
     "geotechnical research",
   ],
   openGraph: {
-    title: `${siteTitle} | ${siteConfig.fullName}`,
-    description: siteConfig.description,
-    url: "/",
     siteName: `${siteConfig.shortName} ${siteConfig.year}`,
     type: "website",
   },
