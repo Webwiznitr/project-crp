@@ -9,18 +9,24 @@ export const publicationOutlets: PublicationOutlet[] = [
     badge: "Publisher to be announced",
     mention: "book chapters",
     coverKicker: "Book Chapters from the",
+    tone: "maroon",
+    figure: "embankment",
   },
   {
     title: "Conference Proceedings",
     badge: "Publisher to be announced",
     mention: "conference proceedings",
     coverKicker: "Proceedings of the",
+    tone: "ink",
+    figure: "mesh",
   },
   {
     title: "Journal Special Issue",
     badge: "Journal to be announced",
     mention: "a journal special issue",
     coverKicker: "Special Issue",
+    tone: "ivory",
+    figure: "network",
   },
 ];
 

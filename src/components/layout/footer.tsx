@@ -7,143 +7,230 @@ import {
   Phone,
   SquareArrowOutUpRight,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
+import { Container } from "@/components/shared/container";
 import { SiteLogo } from "@/components/shared/site-logo";
 import { footerLinkGroups } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { venueInfo, venueMapUrls } from "@/data/venue";
+import { cn } from "@/lib/utils";
 
 const headingClass =
-  "text-brand-soft mb-5 flex items-center gap-3 text-sm font-medium tracking-[0.12em] whitespace-nowrap uppercase sm:tracking-[0.18em] md:tracking-[0.12em] xl:tracking-[0.14em] after:bg-brand-light/40 after:h-px after:w-8";
-const iconClass = "text-brand-light size-4 shrink-0";
+  "font-display flex items-center gap-3 text-[17px] font-semibold text-white before:h-px before:w-6 before:bg-brand-light";
+
+// The ivory mount and offset gold line used for photos across the site.
+const mountClass =
+  "rounded-md border border-primary/20 bg-linear-to-b from-white to-[#f7f0e3] p-1.5 shadow-[inset_0_0_0_2px_rgb(255_255_255/0.85),inset_0_-4px_0_-1px_rgb(110_30_40/0.06),0_18px_36px_-20px_rgb(0_0_0/0.7)]";
+const goldLine = (
+  <div
+    aria-hidden="true"
+    className="border-brand-light/55 pointer-events-none absolute inset-0 -z-10 translate-x-2 translate-y-2 rounded-md border"
+  />
+);
+
+interface ContactItem {
+  label: string;
+  icon: LucideIcon;
+  value: React.ReactNode;
+}
 
 export function Footer() {
   const { contact, organizer, partnerSociety } = siteConfig;
+  const linkClass = "transition-colors duration-150 ease-out";
+
+  const contactItems: ContactItem[] = [
+    {
+      label: "Address",
+      icon: MapPin,
+      value: (
+        <address className="not-italic">
+          {contact.address.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
+        </address>
+      ),
+    },
+    {
+      label: "Email",
+      icon: Mail,
+      value: (
+        <a
+          href={`mailto:${contact.email}`}
+          className={cn(linkClass, "hover:text-brand-light break-all")}
+        >
+          {contact.email}
+        </a>
+      ),
+    },
+    ...(contact.phone
+      ? [
+          {
+            label: "Phone",
+            icon: Phone,
+            value: (
+              <a
+                href={`tel:${contact.phone.replace(/\s/g, "")}`}
+                className={cn(linkClass, "hover:text-brand-light")}
+              >
+                {contact.phone}
+              </a>
+            ),
+          },
+        ]
+      : []),
+    {
+      label: "Website",
+      icon: Globe2,
+      value: <span className="break-all">{contact.website}</span>,
+    },
+  ];
 
   return (
-    <footer className="bg-rock relative text-gray-300">
-      {/* Maroon-to-gold accent along the top edge */}
+    <footer className="relative isolate overflow-hidden bg-linear-to-b from-[#5e111c] to-[#3d0a11] text-white/70">
+      {/* Gold hairline along the top edge */}
       <div
         aria-hidden="true"
-        className="from-primary via-brand-light to-primary h-1 bg-linear-to-r"
+        className="via-brand-light h-px bg-linear-to-r from-transparent to-transparent"
+      />
+      {/* Faint contour lines, echoing the page background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[repeating-radial-gradient(ellipse_at_100%_0%,transparent_0,transparent_28px,var(--brand-light)_29px,transparent_30px)] [mask-image:linear-gradient(to_bottom_left,black,transparent_60%)] opacity-[0.09]"
       />
 
-      <div className="mx-auto max-w-7xl px-4 pt-14 pb-8 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 xl:grid-cols-12 xl:gap-8">
+      <Container className="max-w-[88rem] px-5 pt-16 pb-8 sm:px-8 sm:pt-20 lg:px-12">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-10 xl:gap-16">
           {/* Brand */}
-          <div className="space-y-5 xl:col-span-3">
-            <SiteLogo tone="light" variant="full" />
-            <div className="border-brand-light/60 border-l-2 pl-3 text-sm leading-relaxed">
-              <p className="text-white">{organizer.department}</p>
-              <p className="text-gray-400">{organizer.institute}</p>
-              <p className="mt-2 text-xs text-gray-500">
-                In association with the {partnerSociety.chapter},{" "}
-                {partnerSociety.name}
-              </p>
+          <div className="md:col-span-2 lg:col-span-4">
+            <div className="relative isolate w-fit">
+              {goldLine}
+              <div className={mountClass}>
+                <SiteLogo variant="full" className="py-1.5" />
+              </div>
             </div>
+
+            <p className="font-display mt-7 text-xl leading-snug font-semibold text-white">
+              {organizer.department}
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed">
+              {organizer.institute}
+            </p>
+            <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-white/55">
+              In association with the {partnerSociety.chapter},{" "}
+              {partnerSociety.name}
+            </p>
           </div>
 
-          {/* Link groups, side by side */}
-          <div className="grid grid-cols-2 gap-6 xl:col-span-3">
+          {/* Link groups */}
+          <div className="grid grid-cols-2 gap-6 lg:col-span-4">
             {footerLinkGroups.map((group) => (
-              <div key={group.title}>
+              <nav key={group.title} aria-label={group.title}>
                 <h2 className={headingClass}>{group.title}</h2>
-                <ul className="space-y-3 text-sm">
+                <ul className="mt-4 text-sm">
                   {group.links.map((link) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="hover:text-brand-light transition-colors"
+                        className={cn(
+                          linkClass,
+                          "hover:text-brand-light flex min-h-9 items-center"
+                        )}
                       >
                         {link.label}
                       </Link>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </nav>
             ))}
           </div>
 
           {/* Location map */}
-          <div className="xl:col-span-3">
-            <h2 className={headingClass}>Location Map</h2>
-            <div className="relative h-48 overflow-hidden rounded-xl bg-white/5 ring-1 ring-white/10">
-              <iframe
-                src={venueMapUrls.embed}
-                title={`Map showing ${venueInfo.name}, ${venueInfo.institute}`}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="absolute inset-0 size-full border-0"
-              />
-              <a
-                href={venueMapUrls.open}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary absolute top-2 left-2 inline-flex items-center gap-1.5 rounded-md bg-white px-2.5 py-1.5 text-xs font-medium shadow-md transition-colors hover:bg-gray-100"
-              >
-                Open in Maps
-                <SquareArrowOutUpRight className="size-3.5" />
-              </a>
-            </div>
-          </div>
-
-          {/* Contact */}
-          <div className="xl:col-span-3">
-            <h2 className={headingClass}>Contact</h2>
-            <ul className="space-y-3.5 text-sm">
-              <li className="flex items-start gap-3">
-                <MapPin className={`${iconClass} mt-0.5`} />
-                <address className="not-italic">
-                  {contact.address.map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
-                </address>
-              </li>
-              <li className="flex items-center gap-3">
-                <Mail className={iconClass} />
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="hover:text-brand-light break-all transition-colors"
-                >
-                  {contact.email}
-                </a>
-              </li>
-              {contact.phone && (
-                <li className="flex items-center gap-3">
-                  <Phone className={iconClass} />
+          <div className="lg:col-span-4">
+            <h2 className={headingClass}>Find us</h2>
+            <div className="relative isolate mt-5">
+              {goldLine}
+              <div className={mountClass}>
+                <div className="relative h-48 overflow-hidden rounded-md bg-stone-200">
+                  <iframe
+                    src={venueMapUrls.embed}
+                    title={`Map showing ${venueInfo.name}, ${venueInfo.institute}`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="absolute inset-0 size-full border-0"
+                  />
+                </div>
+                <div className="flex items-center justify-between gap-3 pt-1.5 pb-0.5 pl-1.5">
+                  <p className="min-w-0 truncate text-xs font-medium text-stone-600">
+                    {siteConfig.venue}, Odisha
+                  </p>
                   <a
-                    href={`tel:${contact.phone.replace(/\s/g, "")}`}
-                    className="hover:text-brand-light transition-colors"
+                    href={venueMapUrls.open}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-bevel btn-ivory flex h-8 shrink-0 items-center gap-1.5 px-2.5 text-xs font-semibold"
                   >
-                    {contact.phone}
+                    Open in Maps
+                    <SquareArrowOutUpRight
+                      aria-hidden="true"
+                      className="size-3.5"
+                    />
                   </a>
-                </li>
-              )}
-              <li className="flex items-center gap-3">
-                <Globe2 className={iconClass} />
-                <span className="break-all">{contact.website}</span>
-              </li>
-            </ul>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
+        {/* Contact row, mirroring the facts row under the hero */}
+        <dl
+          className={cn(
+            "mt-14 grid border-y border-white/10",
+            contactItems.length > 3
+              ? "sm:grid-cols-2 lg:grid-cols-4"
+              : "md:grid-cols-3"
+          )}
+        >
+          {contactItems.map(({ label, icon: Icon, value }) => (
+            <div
+              key={label}
+              className="flex min-w-0 items-start gap-3 border-white/10 py-5 not-first:border-t md:not-first:border-t-0 md:not-first:border-l md:not-first:pl-6 md:not-last:pr-6"
+            >
+              <Icon
+                aria-hidden="true"
+                className="text-brand-light mt-0.5 size-4 shrink-0"
+              />
+              <div className="min-w-0">
+                <dt className="text-xs text-white/50">{label}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-white/90">
+                  {value}
+                </dd>
+              </div>
+            </div>
+          ))}
+        </dl>
+
         {/* Bottom bar */}
-        <div className="mt-12 flex flex-col-reverse items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-gray-500 sm:flex-row sm:text-sm">
-          <p className="text-center sm:text-left">
-            &copy; {siteConfig.year} {siteConfig.shortName} |{" "}
+        <div className="mt-6 flex flex-col-reverse items-center justify-between gap-4 text-xs text-white/50 sm:flex-row">
+          <p className="text-center text-balance sm:text-left">
+            &copy; {siteConfig.year} {siteConfig.shortName} ·{" "}
             {organizer.institute}. All rights reserved.
           </p>
           <a
             href="#"
-            aria-label="Back to top"
-            className="hover:bg-primary hover:border-primary flex size-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors"
+            className="btn-bevel btn-gold group flex h-9 shrink-0 items-center gap-1.5 px-3.5 text-[13px] font-semibold"
           >
-            <ArrowUp className="size-4" />
+            Back to top
+            <ArrowUp
+              aria-hidden="true"
+              className="size-3.5 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 motion-reduce:transition-none"
+            />
           </a>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }

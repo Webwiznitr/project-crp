@@ -1,3 +1,9 @@
+## Design system: read `DESIGN.md` before any UI work
+
+This project has a defined design system in [`DESIGN.md`](DESIGN.md) (colors, typography, spacing, buttons, cards, bento grids, motion, accessibility).
+
+**Before you create or change anything visible (a page, section, component, style or copy layout), read `DESIGN.md` in full and follow it.** Do not introduce new colors, fonts, radii, button styles or layout patterns that are not in it. If a task needs something it does not cover, extend the closest existing pattern and add the new rule to `DESIGN.md` in the same change.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
