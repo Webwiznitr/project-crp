@@ -19,6 +19,18 @@
     }
   }
 
+  /* Hero photo: settles in from a slight zoom once, on page load */
+  --animate-hero-zoom: hero-zoom 12s ease-out both;
+
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1.08);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
   /* Photo Gallery tab: gently blinks and sends out a ripple every 2s */
   --animate-blink-wave: blink-wave 2s ease-out infinite;
 

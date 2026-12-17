@@ -3,10 +3,10 @@ import { ArrowRight, Calendar, MapPin } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 import { HeroMarquee } from "@/components/sections/hero/hero-marquee";
-import { HeroSlideshow } from "@/components/sections/hero/hero-slideshow";
+import { HeroBackground } from "@/components/sections/hero/hero-background";
 import { Container } from "@/components/shared/container";
 import { siteConfig } from "@/config/site";
-import { heroActions, heroSlides } from "@/data/hero";
+import { heroActions, heroImage } from "@/data/hero";
 import type { HeroAction } from "@/types/hero";
 import { cn } from "@/lib/utils";
 
@@ -35,8 +35,8 @@ export function HeroSection() {
   return (
     <section className="flex min-h-svh flex-col bg-black lg:h-svh lg:min-h-[620px]">
       <div className="relative isolate flex flex-1 items-center overflow-hidden">
-        {/* 1. Crossfading Campus & Event Background */}
-        <HeroSlideshow slides={heroSlides} />
+        {/* 1. Photo of the NIT Rourkela main building */}
+        <HeroBackground />
 
         {/* 2. Neutral dark shade so the text stays readable over the photos */}
         <div
@@ -142,6 +142,16 @@ export function HeroSection() {
             </div>
           </div>
         </Container>
+
+        {/* Photo credit (required by the photo's licence) */}
+        <a
+          href={heroImage.creditHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute right-3 bottom-2 text-[0.6rem] text-white/45 transition-colors hover:text-white/80"
+        >
+          {heroImage.credit}
+        </a>
       </div>
 
       {/* Bottom Partner & Conference Ticker */}
