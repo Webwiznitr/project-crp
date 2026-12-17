@@ -5,7 +5,7 @@ import type { ImageSlide } from "@/types/media";
 
 export const heroActions: HeroAction[] = [
   {
-    label: "Paper Submission",
+    label: "Abstract Submission",
     href: "/submission",
     variant: "crimson",
     live: submissionFormUrl !== null,

@@ -14,6 +14,7 @@ import {
   commuteOptions,
   travelRoutes,
   venueGallery,
+  venueGalleryCredit,
   venueInfo,
   venueIntro,
   venueMapUrls,
@@ -114,6 +115,18 @@ export function VenueSection({
                 <p className="mt-1 text-sm leading-relaxed text-gray-600">
                   {venueInfo.description}
                 </p>
+                {venueGallery.length > 0 && (
+                  <p className="mt-3 text-[0.7rem] leading-snug text-gray-400">
+                    <a
+                      href={venueGalleryCredit.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-primary transition-colors"
+                    >
+                      {venueGalleryCredit.text}
+                    </a>
+                  </p>
+                )}
               </div>
             </div>
           </Reveal>

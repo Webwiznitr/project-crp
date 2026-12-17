@@ -11,7 +11,7 @@ export function SponsorMarquee({ sponsors }: { sponsors: Sponsor[] }) {
   return (
     <div className="group/marquee relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] py-4">
       <ul
-        className="animate-marquee flex w-max gap-8 pr-8 group-hover/marquee:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center"
+        className="animate-marquee flex w-max gap-8 pr-8 group-hover/marquee:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:pr-0"
         style={{ animationDuration: duration }}
       >
         {sponsors.map((sponsor, i) => (

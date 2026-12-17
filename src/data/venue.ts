@@ -46,7 +46,50 @@ export const venueMapUrls = {
 // Photos for the venue gallery (campus and around Rourkela).
 // Add compressed photos (.webp, < 500 KB) to public/images/venue/ and list them here.
 // While empty, blank placeholder panels are shown.
-export const venueGallery: ImageSlide[] = [];
+// Current photos: Wikimedia Commons, used under their licences (see venueGalleryCredit):
+//   main-building, main-gate, campus-road — Sri Sankalpa Mishra, CC BY-SA 4.0
+//   chemical-engineering-dept, biotech-dept, lecture-gallery, central-lawns — Utkarshsingh.1992, CC BY-SA 3.0
+//   campus-monument — Deepak das, CC BY 3.0
+export const venueGallery: ImageSlide[] = [
+  {
+    src: "/images/venue/main-building.webp",
+    alt: "Main building of NIT Rourkela",
+  },
+  {
+    src: "/images/venue/main-gate.webp",
+    alt: "Main gate of NIT Rourkela",
+  },
+  {
+    src: "/images/venue/central-lawns.webp",
+    alt: "Landscaped lawns and roundabout on the NIT Rourkela campus",
+  },
+  {
+    src: "/images/venue/campus-road.webp",
+    alt: "Tree-lined road inside the NIT Rourkela campus",
+  },
+  {
+    src: "/images/venue/chemical-engineering-dept.webp",
+    alt: "Garden in front of the Department of Chemical Engineering, NIT Rourkela",
+  },
+  {
+    src: "/images/venue/biotech-dept.webp",
+    alt: "Department of Biotechnology and Medical Engineering, NIT Rourkela, at night",
+  },
+  {
+    src: "/images/venue/lecture-gallery.webp",
+    alt: "Lit walkway by the lecture gallery at NIT Rourkela",
+  },
+  {
+    src: "/images/venue/campus-monument.webp",
+    alt: "Monument on the NIT Rourkela campus",
+  },
+];
+
+// Shown under the gallery: credit for the photographers, as the licences require.
+export const venueGalleryCredit = {
+  text: "Photos: Sri Sankalpa Mishra (CC BY-SA 4.0), Utkarshsingh.1992 (CC BY-SA 3.0), Deepak das (CC BY 3.0), via Wikimedia Commons",
+  href: "https://commons.wikimedia.org/wiki/Category:National_Institute_of_Technology,_Rourkela",
+};
 
 // TODO: distances and times are approximate — verify before going live.
 export const travelRoutes: TravelRoute[] = [

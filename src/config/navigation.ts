@@ -3,9 +3,9 @@ import type { FooterLinkGroup, NavLink } from "@/types/navigation";
 export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "About us", href: "/#about" },
-  { label: "Call for Papers", href: "/#themes" },
   { label: "Dates", href: "/dates" },
-  { label: "Schedule", href: "/schedule" },
+  { label: "Abstract Submission", href: "/submission" },
+  { label: "Register", href: "/register" },
   { label: "Speakers", href: "/speakers" },
   { label: "Sponsorship", href: "/sponsorship" },
   { label: "Committee", href: "/committee" },
@@ -24,7 +24,8 @@ export const navLinks: NavLink[] = [
 // Pages that start with a full-bleed hero: the navbar sits transparently over it there.
 export const heroPaths: string[] = ["/"];
 
-// Shown as a button in the mobile menu (on desktop it lives in the hero).
+// Shown as a highlighted button at the foot of the mobile menu (so it is left
+// out of the mobile link list); on desktop it is a normal navbar link.
 export const registerLink: NavLink = { label: "Register", href: "/register" };
 
 export const footerLinkGroups: FooterLinkGroup[] = [

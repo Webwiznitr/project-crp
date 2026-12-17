@@ -15,11 +15,16 @@ export interface InstitutionContent {
   eyebrow: string;
   headingPrefix: string;
   headingHighlight: string;
-  // Shown large above the photo
+  // Shown over the bottom of the photo
   name: string;
   nameCaption: string;
+  // Year founded, shown as a badge on the photo
+  established: number;
+  // Short key figures shown under the text (e.g. "17" / "Academic departments")
+  facts: { value: string; label: string }[];
   paragraphs: string[];
-  image: { src: string; alt: string };
+  // credit: photographer + licence, shown small on the photo when required
+  image: { src: string; alt: string; credit?: string };
   action: NavLink;
 }
 

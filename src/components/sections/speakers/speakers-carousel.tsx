@@ -39,7 +39,7 @@ export function SpeakersCarousel({ speakers }: { speakers: Speaker[] }) {
     <ScrollCarousel
       items={items}
       label="speakers"
-      itemClassName="w-4/5 sm:w-1/2 lg:w-1/3 xl:w-1/4"
+      itemClassName="w-full sm:w-1/2 lg:w-1/3 xl:w-1/4"
       // Centre the arrows on the photos (photo is 192px / 224px tall, plus 16px padding).
       arrowClassName="top-28 sm:top-32"
     />

@@ -94,7 +94,10 @@ export function ContactSection({
               {channels.map(({ label, icon: Icon, lines, href, copy }, i) => {
                 const external = href.startsWith("http");
                 return (
-                  <li key={label} className="min-w-0">
+                  <li
+                    key={label}
+                    className="min-w-0 md:last:odd:col-span-2 lg:last:odd:col-span-1"
+                  >
                     <Reveal from="zoom" delay={i * 100} className="h-full">
                       <article className="group hover:border-primary/30 relative flex h-full items-center gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:gap-4 sm:p-5">
                         <span className="bg-primary/8 text-primary group-hover:bg-primary flex size-11 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 group-hover:text-white">

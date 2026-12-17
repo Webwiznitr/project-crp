@@ -39,9 +39,9 @@ export function RegistrationSection({
           as={headingAs}
         />
 
-        <div className="grid items-start gap-6 lg:grid-cols-5">
+        <div className="grid items-start gap-6">
           {/* Important dates */}
-          <Reveal from="left" className="min-w-0 lg:col-span-2">
+          <Reveal from="left" className="min-w-0">
             <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
               <table className="w-full text-sm">
                 <caption className="sr-only">Important dates</caption>
@@ -84,7 +84,7 @@ export function RegistrationSection({
           </Reveal>
 
           {/* Registration fees */}
-          <Reveal from="right" delay={150} className="min-w-0 lg:col-span-3">
+          <Reveal from="right" delay={150} className="min-w-0">
             <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
               <table className="w-full text-sm">
                 <caption className="sr-only">Registration fees</caption>
