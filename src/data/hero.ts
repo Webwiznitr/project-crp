@@ -1,7 +1,6 @@
 import { siteConfig } from "@/config/site";
 import { submissionFormUrl } from "@/data/submission";
 import type { HeroAction } from "@/types/hero";
-import type { ImageSlide } from "@/types/media";
 
 export const heroActions: HeroAction[] = [
   {
@@ -17,20 +16,17 @@ export const heroActions: HeroAction[] = [
   },
 ];
 
-export const heroSlides: ImageSlide[] = [
-  {
-    src: "/images/hero/nit-main-building.webp",
-    alt: "NIT Rourkela main building",
-  },
-  {
-    src: "/images/hero/keynote.webp",
-    alt: "Address at a conference held at NIT Rourkela",
-  },
-  {
-    src: "/images/hero/group-photo.webp",
-    alt: "Group photo of faculty and delegates",
-  },
-];
+// Hero background: a single photo of the NIT Rourkela main building.
+// Source: Wikimedia Commons, "National Institute of Technology Rourkela main
+// building.jpg" by Sri Sankalpa Mishra (taken January 2026), CC BY-SA 4.0,
+// lightly colour-graded — the licence requires the credit shown on the hero.
+export const heroImage = {
+  src: "/images/hero/nit-main-building-hero.webp",
+  alt: "Main building of NIT Rourkela",
+  credit: "Photo: Sri Sankalpa Mishra, CC BY-SA 4.0 (edited)",
+  creditHref:
+    "https://commons.wikimedia.org/wiki/File:National_Institute_of_Technology_Rourkela_main_building.jpg",
+};
 
 export const photoGalleryHref = "#";
 

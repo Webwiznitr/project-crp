@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 import { siteConfig, siteUrl } from "@/config/site";
 import { importantDates } from "@/data/dates";
 import { conferenceThemes } from "@/data/themes";
-import { heroSlides } from "@/data/hero";
+import { heroImage } from "@/data/hero";
 import { feeCategories } from "@/data/registration";
 
 export const siteTitle = `${siteConfig.shortName} ${siteConfig.year}`;
@@ -228,7 +228,7 @@ export function eventJsonLd() {
       },
       { "@type": "VirtualLocation", url: siteUrl },
     ],
-    image: [abs(ogImage.url), ...heroSlides.map((s) => abs(s.src))],
+    image: [abs(ogImage.url), abs(heroImage.src)],
     organizer: [organizerJsonLd, partnerJsonLd],
     audience: {
       "@type": "Audience",

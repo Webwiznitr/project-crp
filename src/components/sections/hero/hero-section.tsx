@@ -5,7 +5,7 @@ import { HeroMarquee } from "@/components/sections/hero/hero-marquee";
 import { HeroSlideshow } from "@/components/sections/hero/hero-slideshow";
 import { Container } from "@/components/shared/container";
 import { siteConfig } from "@/config/site";
-import { heroActions, heroSlides } from "@/data/hero";
+import { heroActions, heroImage } from "@/data/hero";
 import { keyDates } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -141,9 +141,20 @@ export function HeroSection() {
           {/* Photography. Width is also capped by viewport height so it fits short laptops. */}
           <div style={rise(2)} className={enterClass}>
             <HeroSlideshow
-              slides={heroSlides}
+              slides={[heroImage]}
               className="w-full lg:ml-auto lg:max-w-[max(26rem,calc((100svh-19rem)*1.5))]"
             />
+            {/* Photo credit (required by the photo's licence) */}
+            <p className="mt-4 text-right text-[11px] sm:mt-5">
+              <a
+                href={heroImage.creditHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-primary text-stone-500 transition-colors"
+              >
+                {heroImage.credit}
+              </a>
+            </p>
           </div>
         </div>
 
