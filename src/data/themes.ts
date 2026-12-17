@@ -16,6 +16,7 @@ export const conferenceThemes: ConferenceTheme[] = [
   {
     title: "Stability of Road Embankments and Tailing Dams",
     icon: Route,
+    figure: "embankment",
     topics: [
       "Slope stability, settlement and deformation of embankments and tailing dams",
       "Geotechnical characterization and behaviour of soils and tailings",
@@ -26,6 +27,7 @@ export const conferenceThemes: ConferenceTheme[] = [
   {
     title: "Overburden Dumps, Mine Waste and Open-Pit Slopes",
     icon: Pickaxe,
+    figure: "open-pit",
     topics: [
       "Stability of overburden dumps, waste dumps and mine slopes",
       "Bench, inter-ramp and overall slope stability",
@@ -37,6 +39,7 @@ export const conferenceThemes: ConferenceTheme[] = [
   {
     title: "Experimental Investigations and Numerical Modelling",
     icon: FlaskConical,
+    figure: "mesh",
     topics: [
       "Laboratory characterization of soil, rock, tailings and mine waste",
       "Triaxial, direct shear, consolidation, cyclic and unsaturated soil testing",
@@ -48,6 +51,7 @@ export const conferenceThemes: ConferenceTheme[] = [
     title:
       "Climate Resilience, Monitoring, Risk Management and Emerging Geotechnical Practices",
     icon: Radar,
+    figure: "monitoring",
     topics: [
       "Climate change, extreme rainfall, flooding, groundwater fluctuations and seismic hazards",
       "Geotechnical monitoring, remote sensing and early-warning systems",
@@ -58,6 +62,7 @@ export const conferenceThemes: ConferenceTheme[] = [
   {
     title: "AI, Digital Geotechnics and Sustainable Solutions",
     icon: BrainCircuit,
+    figure: "network",
     topics: [
       "Artificial intelligence and machine learning for slope stability and risk prediction",
       "Sustainable slope stabilization and ground improvement",

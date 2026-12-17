@@ -10,6 +10,9 @@ export interface PublicationOutlet {
   cover?: string;
   // Small line on the placeholder cover, e.g. "Proceedings of the".
   coverKicker: string;
+  // Colour and drawing of the placeholder cover.
+  tone: "maroon" | "ink" | "ivory";
+  figure: "embankment" | "open-pit" | "mesh" | "monitoring" | "network";
   // Optional link (e.g. the journal's website), opened in a new tab.
   href?: string;
 }

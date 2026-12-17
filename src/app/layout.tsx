@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Inter } from "next/font/google";
+import { Geist_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
@@ -16,9 +16,15 @@ import {
 } from "@/lib/seo";
 import "./globals.css";
 
-// Inter: clean, upright sans used for all text (body and headings).
-const inter = Inter({
-  variable: "--font-inter",
+// IBM Plex Sans: body text and UI. Source Serif 4: display headlines.
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-plex-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif",
   subsets: ["latin"],
 });
 
@@ -94,7 +100,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en-IN"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${geistMono.variable} h-full antialiased motion-safe:scroll-smooth`}
+      className={`${plexSans.variable} ${sourceSerif.variable} ${geistMono.variable} h-full antialiased motion-safe:scroll-smooth`}
     >
       <body className="flex min-h-full flex-col">
         <JsonLd data={siteJsonLd} />

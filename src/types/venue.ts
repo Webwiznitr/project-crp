@@ -22,10 +22,15 @@ export interface TravelRoute {
   travelTime: string;
 }
 
+// Which line drawing a tile gets (see venue-figures.tsx).
+export type AttractionFigure =
+  "stadium" | "statue" | "temple" | "plant" | "dam" | "hills";
+
 export interface Attraction {
   name: string;
   category: string;
   icon: LucideIcon;
+  figure: AttractionFigure;
   description: string;
 }
 

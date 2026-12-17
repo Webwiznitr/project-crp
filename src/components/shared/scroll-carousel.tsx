@@ -59,7 +59,7 @@ export function ScrollCarousel({
   const resume = () => (pausedRef.current = false);
 
   const arrowBase =
-    "hover:bg-primary absolute flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white text-gray-700 shadow-lg ring-1 ring-gray-200 transition-colors hover:text-white";
+    "btn-bevel btn-ivory absolute flex size-12 -translate-y-1/2 items-center justify-center";
 
   return (
     <div

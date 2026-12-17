@@ -19,15 +19,29 @@
     }
   }
 
-  /* Hero photo: settles in from a slight zoom once, on page load */
-  --animate-hero-zoom: hero-zoom 12s ease-out both;
+  /* Hero entrance: resolves in place out of a slight blur, staggered with inline animation-delay */
+  --animate-hero-in: hero-in 0.6s cubic-bezier(0.23, 1, 0.32, 1) both;
 
-  @keyframes hero-zoom {
+  @keyframes hero-in {
     from {
-      transform: scale(1.08);
+      opacity: 0;
+      filter: blur(4px);
     }
     to {
-      transform: scale(1);
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+
+  /* Hero slideshow: fills the active indicator; its animationend advances the slide */
+  --animate-hero-progress: hero-progress 6s linear forwards;
+
+  @keyframes hero-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
     }
   }
 
@@ -52,6 +66,94 @@
   }
 }
 
+/* Bevelled button: dark outer edge, light inner rim, weighted bottom lip.
+   Use as `btn-bevel btn-gold` (or btn-maroon / btn-ivory / btn-dark). */
+@utility btn-bevel {
+  border: 1px solid var(--bevel-edge);
+  border-radius: var(--radius);
+  background-image: linear-gradient(
+    to bottom,
+    var(--bevel-top),
+    var(--bevel-bottom)
+  );
+  color: var(--bevel-text);
+  box-shadow:
+    inset 0 0 0 2px var(--bevel-rim),
+    inset 0 -4px 0 -1px var(--bevel-lip),
+    0 1px 2px var(--bevel-drop),
+    0 6px 14px -8px var(--bevel-drop);
+  outline: none;
+  transition-property: color, border-color, box-shadow, filter, scale;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+
+  @media (hover: hover) {
+    &:hover {
+      filter: brightness(var(--bevel-hover));
+    }
+  }
+  &:active {
+    scale: 0.97;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--bevel-focus);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      scale: 1;
+    }
+  }
+}
+
+@utility btn-gold {
+  --bevel-edge: #9c7423;
+  --bevel-top: #efd18a;
+  --bevel-bottom: #d4ab4e;
+  --bevel-text: #2b1d04;
+  --bevel-rim: rgb(255 247 222 / 0.6);
+  --bevel-lip: rgb(168 126 38 / 0.35);
+  --bevel-drop: rgb(60 40 5 / 0.25);
+  --bevel-hover: 1.04;
+  --bevel-focus: var(--primary);
+}
+
+@utility btn-maroon {
+  --bevel-edge: #5a101a;
+  --bevel-top: #9c2a39;
+  --bevel-bottom: #7c1826;
+  --bevel-text: #fff;
+  --bevel-rim: rgb(255 220 220 / 0.2);
+  --bevel-lip: rgb(50 5 10 / 0.35);
+  --bevel-drop: rgb(60 10 15 / 0.28);
+  --bevel-hover: 1.12;
+  --bevel-focus: var(--primary);
+}
+
+@utility btn-ivory {
+  --bevel-edge: rgb(139 30 45 / 0.45);
+  --bevel-top: #fff;
+  --bevel-bottom: #f7f0e3;
+  --bevel-text: var(--primary);
+  --bevel-rim: rgb(255 255 255 / 0.85);
+  --bevel-lip: rgb(110 30 40 / 0.07);
+  --bevel-drop: rgb(60 20 20 / 0.12);
+  --bevel-hover: 0.975;
+  --bevel-focus: var(--primary);
+}
+
+@utility btn-dark {
+  --bevel-edge: rgb(255 255 255 / 0.18);
+  --bevel-top: #34302d;
+  --bevel-bottom: #23201e;
+  --bevel-text: #fff;
+  --bevel-rim: rgb(255 255 255 / 0.07);
+  --bevel-lip: rgb(0 0 0 / 0.35);
+  --bevel-drop: rgb(0 0 0 / 0.35);
+  --bevel-hover: 1.25;
+  --bevel-focus: var(--brand-light);
+}
+
 @theme inline {
   --color-brand-hover: var(--brand-hover);
   --color-brand-light: var(--brand-light);
@@ -64,9 +166,10 @@
   --color-moss: var(--moss);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-plex-sans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-inter);
+  --font-heading: var(--font-plex-sans);
+  --font-display: var(--font-source-serif);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -96,13 +199,14 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  /* One corner radius for the whole site: buttons, cards, inputs, images. */
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
 }
 
 :root {
@@ -152,7 +256,7 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
+  --radius: 0.25rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);

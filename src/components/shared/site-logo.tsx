@@ -44,10 +44,7 @@ export function SiteLogo({
       />
       <span
         aria-hidden="true"
-        className={cn(
-          "on-hero:bg-white/40 w-px self-stretch bg-gray-300",
-          full ? "my-2" : "my-1"
-        )}
+        className={cn("w-px self-stretch bg-gray-300", full ? "my-2" : "my-1")}
       />
       <Image
         src="/images/logos/crp-slope-2027.webp"
@@ -55,19 +52,8 @@ export function SiteLogo({
         width={160}
         height={70}
         loading="eager"
-        className={cn("on-hero:hidden w-auto", crpHeight)}
+        className={cn("w-auto", crpHeight)}
       />
-      {/* Version for the dark hero: white "CRP SLOPE" lettering, richer colours */}
-      {!full && (
-        <Image
-          src="/images/logos/crp-slope-2027-on-dark.webp"
-          alt={crpAlt}
-          width={160}
-          height={70}
-          loading="eager"
-          className={cn("on-hero:block hidden w-auto", crpHeight)}
-        />
-      )}
     </Link>
   );
 }

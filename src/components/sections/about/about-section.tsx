@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, SquareArrowOutUpRight } from "lucide-react";
 
-import { ZoomCarousel } from "@/components/shared/zoom-carousel";
+import { HeroSlideshow } from "@/components/sections/hero/hero-slideshow";
 import { Container } from "@/components/shared/container";
 import { Reveal } from "@/components/shared/reveal";
 import {
@@ -23,149 +23,114 @@ export function AboutSection() {
   } = aboutContent;
 
   return (
-    <section id="about" className="py-20 sm:py-28">
-      <Container className="max-w-6xl">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal from="left">
-            <p className="text-primary flex items-center gap-3 text-sm font-medium tracking-[0.25em] uppercase">
-              <span className="bg-brand-light h-px w-10" />
+    <section id="about" className="scroll-mt-20 pb-20 sm:pb-28">
+      {/* About the conference: same grid, type scale and framing as the hero, mirrored */}
+      <Container className="max-w-[88rem] px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-12 xl:gap-16">
+          <Reveal delay={120} className="max-w-xl lg:order-2">
+            <p className="text-primary flex items-center gap-3 text-[13px] font-semibold">
+              <span aria-hidden="true" className="bg-brand-light h-px w-8" />
               {eyebrow}
             </p>
-            <h2 className="mt-4 text-4xl leading-tight font-light tracking-tight text-gray-800 sm:text-5xl">
-              {headingPrefix}{" "}
-              <span className="from-primary via-primary to-brand-light block bg-linear-to-r bg-clip-text pb-1 font-semibold text-transparent sm:text-6xl">
+
+            <h2 className="font-display mt-5 text-balance text-stone-900">
+              <span className="text-primary block text-xl leading-snug font-medium sm:text-[1.375rem]">
+                {headingPrefix}{" "}
+              </span>
+              <span className="mt-1.5 block text-[1.875rem] leading-[1.15] font-semibold tracking-[-0.015em] sm:text-[2.125rem] xl:text-[2.5rem]">
                 {headingHighlight}
               </span>
             </h2>
-            <span
-              aria-hidden="true"
-              className="from-primary to-brand-light mt-5 block h-1 w-24 rounded-full bg-linear-to-r"
-            />
 
             {paragraphs.map((text, i) => (
               <p
                 key={text.slice(0, 40)}
-                className={`${i === 0 ? "mt-8" : "mt-4"} text-base leading-[1.85] text-gray-600 sm:text-justify sm:text-[1.05rem] lg:text-left xl:text-justify`}
-              >
-                {text}
-              </p>
-            ))}
-
-            <div className="mt-10 flex flex-wrap items-center gap-8">
-              <Link
-                href={primaryAction.href}
-                className="border-primary text-primary hover:bg-primary rounded-lg border-2 px-6 py-3 font-medium transition-colors hover:text-white"
-              >
-                {primaryAction.label}
-              </Link>
-              <Link
-                href={secondaryAction.href}
-                className="hover:text-primary group inline-flex items-center gap-2 font-medium text-gray-700 transition-colors"
-              >
-                {secondaryAction.label}
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </div>
-          </Reveal>
-
-          <Reveal from="right" delay={200}>
-            <ZoomCarousel slides={aboutSlides} />
-          </Reveal>
-        </div>
-
-        {/* About the Institution: heading, then a photo card beside the text and key facts */}
-        <Reveal className="mt-24">
-          <p className="text-primary flex items-center gap-3 text-sm font-medium tracking-[0.25em] uppercase">
-            <span className="bg-brand-light h-px w-10" />
-            {institutionContent.eyebrow}
-          </p>
-          <h3 className="mt-4 text-4xl leading-tight font-light tracking-tight text-gray-800 sm:text-5xl">
-            {institutionContent.headingPrefix}{" "}
-            <span className="from-primary via-primary to-brand-light bg-linear-to-r bg-clip-text pb-1 font-semibold text-transparent">
-              {institutionContent.headingHighlight}
-            </span>
-          </h3>
-          <span
-            aria-hidden="true"
-            className="from-primary to-brand-light mt-5 block h-1 w-24 rounded-full bg-linear-to-r"
-          />
-        </Reveal>
-
-        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Photo card: stretches to the height of the text beside it */}
-          <Reveal from="left" className="min-w-0 lg:col-span-5">
-            <figure className="relative lg:h-full">
-              <span
-                aria-hidden="true"
-                className="border-brand-light/60 absolute -inset-3 -z-10 hidden rounded-[1.75rem] border sm:block"
-              />
-              <div className="relative aspect-4/3 overflow-hidden rounded-3xl bg-gray-200 shadow-2xl lg:aspect-auto lg:h-full lg:min-h-96">
-                <Image
-                  src={institutionContent.image.src}
-                  alt={institutionContent.image.alt}
-                  fill
-                  sizes="(min-width: 1024px) 40vw, 100vw"
-                  className="object-cover object-center"
-                />
-                {/* Shade so the name stays readable on the photo */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent"
-                />
-                <span className="bg-brand-light text-rock absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-semibold tracking-[0.15em] uppercase shadow-md">
-                  Est. {institutionContent.established}
-                </span>
-                {institutionContent.image.credit && (
-                  <span className="absolute top-4 right-4 max-w-[55%] text-right text-[0.6rem] leading-tight text-white/70 [text-shadow:0_1px_2px_rgb(0_0_0/0.6)]">
-                    {institutionContent.image.credit}
-                  </span>
-                )}
-                <figcaption className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                  <p className="font-heading text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-                    {institutionContent.name}
-                  </p>
-                  <p className="mt-2 flex items-center gap-3 text-xs font-medium tracking-[0.2em] text-[#F5DEC6] uppercase sm:text-sm">
-                    <span
-                      aria-hidden="true"
-                      className="bg-brand-light h-px w-8"
-                    />
-                    {institutionContent.nameCaption}
-                  </p>
-                </figcaption>
-              </div>
-            </figure>
-          </Reveal>
-
-          {/* Text, key facts and link */}
-          <Reveal from="right" delay={150} className="min-w-0 lg:col-span-7">
-            {institutionContent.paragraphs.map((text, i) => (
-              <p
-                key={text.slice(0, 40)}
                 className={
                   i === 0
-                    ? "text-lg leading-relaxed font-medium text-gray-800 sm:text-xl"
-                    : "mt-5 text-base leading-[1.8] text-gray-600 sm:text-[1.05rem]"
+                    ? "mt-6 text-[17px] leading-[1.7] text-pretty text-stone-800 sm:text-lg sm:leading-[1.7]"
+                    : "mt-4 text-[15px] leading-7 text-pretty text-stone-600 sm:text-base sm:leading-7"
                 }
               >
                 {text}
               </p>
             ))}
 
-            <dl className="mt-8 grid grid-cols-3 gap-2 sm:gap-4">
-              {institutionContent.facts.map((fact) => (
+            <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+              <Link
+                href={primaryAction.href}
+                className="btn-bevel btn-gold group inline-flex h-10 items-center justify-center gap-1.5 px-4 text-[13px] font-semibold sm:h-9 sm:px-3.5"
+              >
+                {primaryAction.label}
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 motion-reduce:transition-none"
+                />
+              </Link>
+              <Link
+                href={secondaryAction.href}
+                className="btn-bevel btn-ivory inline-flex h-10 items-center justify-center px-4 text-[13px] font-semibold sm:h-9 sm:px-3.5"
+              >
+                {secondaryAction.label}
+              </Link>
+            </div>
+          </Reveal>
+
+          <Reveal className="min-w-0 lg:order-1">
+            <HeroSlideshow
+              slides={aboutSlides}
+              priority={false}
+              label="Photos from past events"
+            />
+          </Reveal>
+        </div>
+      </Container>
+
+      {/* About the host institution: same system, photo back on the right */}
+      <Container className="max-w-[88rem] px-5 sm:px-8 lg:px-12">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-12 xl:gap-16">
+          <Reveal className="max-w-xl min-w-0">
+            <p className="text-primary flex items-center gap-3 text-[13px] font-semibold">
+              <span aria-hidden="true" className="bg-brand-light h-px w-8" />
+              {institutionContent.eyebrow}
+            </p>
+
+            <h2 className="font-display mt-5 text-balance text-stone-900">
+              <span className="text-primary block text-xl leading-snug font-medium sm:text-[1.375rem]">
+                {institutionContent.headingPrefix}{" "}
+              </span>
+              <span className="mt-1.5 block text-[1.875rem] leading-[1.15] font-semibold tracking-[-0.015em] sm:text-[2.125rem] xl:text-[2.5rem]">
+                {institutionContent.headingHighlight}
+              </span>
+            </h2>
+
+            {institutionContent.paragraphs.map((paragraph, i) => (
+              <p
+                key={paragraph.slice(0, 40)}
+                className={
+                  i === 0
+                    ? "mt-6 text-[17px] leading-[1.7] text-pretty text-stone-800 sm:text-lg sm:leading-[1.7]"
+                    : "mt-4 text-[15px] leading-7 text-pretty text-stone-600 sm:text-base sm:leading-7"
+                }
+              >
+                {paragraph}
+              </p>
+            ))}
+
+            <dl className="mt-7 grid grid-cols-3 border-y border-stone-900/10">
+              {institutionContent.facts.map((fact, i) => (
                 <div
                   key={fact.label}
-                  className="min-w-0 rounded-2xl border border-gray-200 bg-white px-2 py-4 text-center shadow-sm sm:px-4 sm:py-5"
+                  className={
+                    i === 0
+                      ? "flex min-w-0 flex-col py-4 pr-3"
+                      : "flex min-w-0 flex-col border-l border-stone-900/10 py-4 pr-3 pl-4 sm:pl-6"
+                  }
                 >
-                  <dt className="sr-only">{fact.label}</dt>
-                  <dd className="from-primary to-brand-light bg-linear-to-r bg-clip-text text-2xl font-semibold tracking-tight text-transparent sm:text-3xl">
-                    {fact.value}
-                  </dd>
-                  <dd
-                    aria-hidden="true"
-                    className="mt-1 text-[0.65rem] leading-snug font-medium text-gray-500 uppercase sm:text-xs sm:tracking-wide"
-                  >
+                  <dt className="order-2 mt-1 text-xs leading-snug text-stone-500">
                     {fact.label}
+                  </dt>
+                  <dd className="font-display text-primary text-2xl font-semibold tabular-nums sm:text-[1.75rem]">
+                    {fact.value}
                   </dd>
                 </div>
               ))}
@@ -175,32 +140,100 @@ export function AboutSection() {
               href={institutionContent.action.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="border-primary text-primary hover:bg-primary mt-8 inline-flex items-center gap-2 rounded-lg border-2 px-6 py-3 font-medium transition-colors hover:text-white"
+              className="btn-bevel btn-ivory mt-7 flex h-10 items-center justify-center gap-1.5 px-4 text-[13px] font-semibold sm:inline-flex sm:h-9 sm:px-3.5"
             >
               {institutionContent.action.label}
-              <SquareArrowOutUpRight className="size-4" />
+              <SquareArrowOutUpRight aria-hidden="true" className="size-3.5" />
             </a>
+          </Reveal>
+
+          <Reveal delay={120} className="min-w-0">
+            <figure className="relative isolate">
+              <div
+                aria-hidden="true"
+                className="border-brand-light/55 pointer-events-none absolute inset-0 -z-10 translate-x-2 translate-y-2 rounded-md border sm:translate-x-3 sm:translate-y-3"
+              />
+              <div className="border-primary/20 rounded-md border bg-linear-to-b from-white to-[#f7f0e3] p-1.5 shadow-[inset_0_0_0_2px_rgb(255_255_255/0.85),inset_0_-4px_0_-1px_rgb(110_30_40/0.06),0_1px_2px_rgb(60_20_20/0.08),0_18px_36px_-20px_rgb(60_30_20/0.5)] sm:p-2">
+                <div className="relative aspect-4/3 overflow-hidden rounded-md bg-stone-200">
+                  <Image
+                    src={institutionContent.image.src}
+                    alt={institutionContent.image.alt}
+                    fill
+                    sizes="(min-width: 1024px) 48vw, 100vw"
+                    className="object-cover object-center"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-md ring-1 ring-black/10 ring-inset"
+                  />
+                </div>
+                <figcaption className="px-1.5 pt-2.5 pb-1.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <p className="text-xs font-medium text-stone-700">
+                      {institutionContent.name}
+                      <span className="font-normal text-stone-500">
+                        {" "}
+                        · {institutionContent.nameCaption}
+                      </span>
+                    </p>
+                    <p className="text-primary text-xs font-semibold tabular-nums">
+                      Est. {institutionContent.established}
+                    </p>
+                  </div>
+                  {institutionContent.image.credit && (
+                    <p className="mt-1 text-[10px] leading-tight text-stone-500">
+                      {institutionContent.image.credit}
+                    </p>
+                  )}
+                </figcaption>
+              </div>
+            </figure>
           </Reveal>
         </div>
 
-        <Reveal delay={100} className="mt-20">
-          <div className="from-primary to-brand-hover flex flex-col items-start justify-between gap-6 rounded-2xl bg-linear-to-r p-6 shadow-xl sm:p-10 md:flex-row md:items-center">
-            <div className="max-w-2xl">
-              <h3 className="text-brand-light text-2xl font-semibold tracking-tight">
-                {departmentHighlight.name}
-              </h3>
-              <p className="mt-3 leading-relaxed text-white/90">
-                {departmentHighlight.description}
-              </p>
+        {/* Organising department */}
+        <Reveal delay={100} className="mt-16 sm:mt-24">
+          <div className="relative isolate">
+            <div
+              aria-hidden="true"
+              className="border-brand-light/55 pointer-events-none absolute inset-0 -z-10 translate-x-2 translate-y-2 rounded-md border sm:translate-x-3 sm:translate-y-3"
+            />
+            <div className="relative overflow-hidden rounded-md border border-[#5a101a] bg-linear-to-b from-[#8f2231] to-[#6f1521] px-6 py-8 shadow-[inset_0_0_0_2px_rgb(255_220_220/0.12),inset_0_-4px_0_-1px_rgb(50_5_10/0.3),0_18px_36px_-20px_rgb(60_10_15/0.6)] sm:px-10 sm:py-10">
+              {/* Faint contour lines, echoing the page background */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[repeating-radial-gradient(ellipse_at_100%_0%,transparent_0,transparent_28px,var(--brand-light)_29px,transparent_30px)] [mask-image:linear-gradient(to_left,black,transparent_55%)] opacity-[0.12]"
+              />
+              <div className="relative flex flex-col items-start gap-7 md:flex-row md:items-center md:justify-between md:gap-12">
+                <div className="max-w-3xl">
+                  <p className="text-brand-light flex items-center gap-3 text-[13px] font-semibold">
+                    <span
+                      aria-hidden="true"
+                      className="bg-brand-light h-px w-8"
+                    />
+                    Organised by
+                  </p>
+                  <h3 className="font-display mt-3 text-2xl leading-tight font-semibold tracking-[-0.01em] text-balance text-white sm:text-[1.875rem]">
+                    {departmentHighlight.name}
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-7 text-pretty text-white/80">
+                    {departmentHighlight.description}
+                  </p>
+                </div>
+                <a
+                  href={departmentHighlight.action.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-bevel btn-gold flex h-10 w-full shrink-0 items-center justify-center gap-1.5 px-4 text-[13px] font-semibold sm:h-9 sm:w-auto sm:px-3.5"
+                >
+                  {departmentHighlight.action.label}
+                  <SquareArrowOutUpRight
+                    aria-hidden="true"
+                    className="size-3.5"
+                  />
+                </a>
+              </div>
             </div>
-            <a
-              href={departmentHighlight.action.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-brand-light text-rock hover:bg-brand-soft shrink-0 rounded-lg px-6 py-3 text-sm font-semibold tracking-[0.12em] uppercase shadow-md transition-colors"
-            >
-              {departmentHighlight.action.label}
-            </a>
           </div>
         </Reveal>
       </Container>

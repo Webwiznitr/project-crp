@@ -7,7 +7,7 @@ import { contactSubjects } from "@/data/contact";
 
 // 16px text below desktop: iPhones zoom the page in on smaller form fields.
 const fieldClass =
-  "focus:border-brand-light focus:ring-brand-light/40 w-full rounded-lg border border-white/20 bg-white/10 px-4 py-2.5 text-base text-white lg:text-sm placeholder:text-white/50 outline-none transition focus:ring-2";
+  "focus:border-brand-light focus:ring-brand-light/45 w-full rounded-md border border-black/15 bg-white px-3.5 py-2.5 text-base text-stone-900 shadow-[inset_0_1px_2px_rgb(60_20_20/0.1)] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-stone-400 focus:ring-2 motion-reduce:transition-none lg:text-sm";
 
 // There is no backend: submitting opens the visitor's email app with the
 // message filled in, addressed to the conference email.
@@ -33,7 +33,10 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="mt-6 space-y-4">
       <div>
-        <label htmlFor="contact-name" className="text-sm text-white/80">
+        <label
+          htmlFor="contact-name"
+          className="text-[13px] font-medium text-white/85"
+        >
           Your name
         </label>
         <input
@@ -46,13 +49,16 @@ export function ContactForm() {
         />
       </div>
       <div>
-        <label htmlFor="contact-subject" className="text-sm text-white/80">
+        <label
+          htmlFor="contact-subject"
+          className="text-[13px] font-medium text-white/85"
+        >
           Subject
         </label>
         <select
           id="contact-subject"
           name="subject"
-          className={`${fieldClass} mt-1.5 [&>option]:text-gray-900`}
+          className={`${fieldClass} mt-1.5`}
         >
           {contactSubjects.map((s) => (
             <option key={s}>{s}</option>
@@ -60,7 +66,10 @@ export function ContactForm() {
         </select>
       </div>
       <div>
-        <label htmlFor="contact-message" className="text-sm text-white/80">
+        <label
+          htmlFor="contact-message"
+          className="text-[13px] font-medium text-white/85"
+        >
           Message
         </label>
         <textarea
@@ -74,10 +83,13 @@ export function ContactForm() {
       </div>
       <button
         type="submit"
-        className="bg-brand-light text-rock hover:bg-brand-soft group inline-flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3 font-semibold shadow-md transition-colors"
+        className="btn-bevel btn-gold group inline-flex h-10 w-full items-center justify-center gap-1.5 px-4 text-[13px] font-semibold"
       >
-        Send Message
-        <Send className="size-4 transition-transform group-hover:translate-x-0.5" />
+        Send message
+        <Send
+          aria-hidden="true"
+          className="size-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 motion-reduce:transition-none"
+        />
       </button>
       <p className="text-center text-xs text-white/60">
         Opens your email app with the message ready to send.

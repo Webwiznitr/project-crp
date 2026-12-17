@@ -137,10 +137,20 @@ export const travelRoutes: TravelRoute[] = [
 
 // TODO: draft list — review with the organising committee.
 export const attractions: Attraction[] = [
+  // The order sets the bento layout: large, wide, small, small, wide, wide.
+  {
+    name: "Birsa Munda Hockey Stadium",
+    category: "Sports",
+    icon: Trophy,
+    figure: "stadium",
+    description:
+      "One of the largest hockey stadiums in the world, built for the 2023 Men's Hockey World Cup.",
+  },
   {
     name: "Hanuman Vatika",
     category: "Spiritual",
     icon: Landmark,
+    figure: "statue",
     description:
       "A landscaped temple garden known for its towering 75-ft statue of Lord Hanuman.",
   },
@@ -148,20 +158,23 @@ export const attractions: Attraction[] = [
     name: "Vedvyas Temple",
     category: "Heritage",
     icon: Landmark,
+    figure: "temple",
     description:
       "An ancient shrine at the confluence where the Koel and Sankh rivers form the Brahmani.",
   },
   {
-    name: "Birsa Munda Hockey Stadium",
-    category: "Sports",
-    icon: Trophy,
+    name: "Rourkela Steel Plant",
+    category: "Industry",
+    icon: Factory,
+    figure: "plant",
     description:
-      "One of the largest hockey stadiums in the world, built for the 2023 Men's Hockey World Cup.",
+      "SAIL's integrated steel plant, the industrial heart around which the city grew.",
   },
   {
     name: "Mandira Dam",
     category: "Nature",
     icon: Waves,
+    figure: "dam",
     description:
       "A wide reservoir on the Sankh river, popular for picnics and sunset views.",
   },
@@ -169,15 +182,9 @@ export const attractions: Attraction[] = [
     name: "Pitamahal Dam",
     category: "Nature",
     icon: Trees,
+    figure: "hills",
     description:
       "A quiet reservoir ringed by forested hills — an easy half-day outing from the city.",
-  },
-  {
-    name: "Rourkela Steel Plant",
-    category: "Industry",
-    icon: Factory,
-    description:
-      "SAIL's integrated steel plant, the industrial heart around which the city grew.",
   },
 ];
 
